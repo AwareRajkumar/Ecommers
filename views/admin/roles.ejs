@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link href="/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <title><%= title %></title>
+    <link rel='stylesheet' href='/stylesheets/style.css'/>
+</head>
+<body>
+<div>
+    <%- include('../partials/navbar.ejs') %>
+    <main class="d-flex flex-column px-5 gap-4 py-5">
+        <div class="d-flex gap-1 justify-content-start align-items-center">
+            <h4 class="fs-2">Roles</h4>
+            <span class="text-muted" style="font-size: 12px">Manage User Roles</span>
+        </div>
+        <div class="row">
+            <table class="table table-striped">
+                <thead>
+                <tr>
+                    <th scope="col" class="text-md">#</th>
+                    <th scope="col" class="text-md">Name</th>
+                    <th scope="col" class="text-md">Action</th>
+                </tr>
+                </thead>
+                <tbody>
+                <% for(let item of roles) { %>
+                    <tr>
+                        <th scope="row" class="text-md"><%= item.id %></th>
+                        <td class="text-md"><%= item.name %></td>
+                        <td class="text-md">
+                        </td>
+                    </tr>
+                <% } %>
+                </tbody>
+            </table>
+        </div>
+    </main>
+</div>
+</body>
+</html>

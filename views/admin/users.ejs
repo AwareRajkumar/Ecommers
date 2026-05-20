@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link href="/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <title><%= title %></title>
+    <link rel='stylesheet' href='/stylesheets/style.css'/>
+</head>
+<body>
+<div>
+    <%- include('../partials/navbar.ejs') %>
+    <main class="d-flex flex-column px-5 gap-4 py-5">
+        <div class="d-flex gap-1 justify-content-start align-items-center">
+            <h4 class="fs-2">Users</h4>
+            <span class="text-muted" style="font-size: 12px">Manage Users</span>
+        </div>
+        <div class="row">
+            <table class="table table-striped">
+                <thead>
+                <tr>
+                    <th scope="col" class="text-md">ID</th>
+                    <th scope="col" class="text-md">Username</th>
+                    <th scope="col" class="text-md">First Name</th>
+                    <th scope="col" class="text-md">Last Name</th>
+                    <th scope="col" class="text-md">Email</th>
+                    <th scope="col" class="text-md">Address</th>
+                    <th scope="col" class="text-md">Telephone</th>
+                    <th scope="col" class="text-md">Role</th>
+                    <th scope="col" class="text-md">Membership</th>
+                    <th scope="col" class="text-md">Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <% for(let item of users) { %>
+                    <tr>
+                        <th scope="row" class="text-md"><%= item.id %></th>
+                        <td class="text-md"><%= item.username %></td>
+                        <td class="text-md"><%= item.firstName %></td>
+                        <td class="text-md"><%= item.lastName %></td>
+                        <td class="text-md"><%= item.email %></td>
+                        <td class="text-md"><%= item.address %></td>
+                        <td class="text-md"><%= item.telephoneNumber %></td>
+                        <td class="text-md"><%= item.role %></td>
+                        <td class="text-md"><label class="btn btn-sm btn-danger"><%= item['membership.name'] %></label></td>
+                        <td class="text-md">
+                            <button class="btn btn-sm btn-warning text-white"
+                                    onclick="edit('<%= JSON.stringify(item) %>')">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                     class="bi bi-pencil-square" viewBox="0 0 16 16">
+                                    <path d="M15.502 1.94a.5.5 0 0 1 0 .706L14.459 3.69l-2-2L13.502.646a.5.5 0 0 1 .707 0l1.293 1.293zm-1.75 2.456-2-2L4.939 9.21a.5.5 0 0 0-.121.196l-.805 2.414a.25.25 0 0 0 .316.316l2.414-.805a.5.5 0 0 0 .196-.12l6.813-6.814z"/>
+                                    <path fill-rule="evenodd"
+                                          d="M1 13.5A1.5 1.5 0 0 0 2.5 15h11a1.5 1.5 0 0 0 1.5-1.5v-6a.5.5 0 0 0-1 0v6a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5v-11a.5.5 0 0 1 .5-.5H9a.5.5 0 0 0 0-1H2.5A1.5 1.5 0 0 0 1 2.5z"/>
+                                </svg>
+                            </button>
+                        </td>
+                    </tr>
+                <% } %>
+                </tbody>
+            </table>
+        </div>
+    </main>
+</div>
+<div class="modal fade" id="editModal" tabindex="-1" aria-labelledby="editModal" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="editModal">Edit User</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3">
+                    <label for="edit-id" class="form-label">Id</label>
+                    <input type="text" class="form-control" id="edit-id" placeholder="id" disabled>
+                </div>
+                <div class="mb-3">
+                    <label for="edit-email" class="form-label">Email</label>
+                    <input type="text" class="form-control" id="edit-email" placeholder="Email">
+                </div>
+                <div class="mb-3">
+                    <label for="edit-first-name" class="form-label">First Name</label>
+                    <input type="text" class="form-control" id="edit-first-name" placeholder="First Name">
+                </div>
+                <div class="mb-3">
+                    <label for="edit-last-name" class="form-label">Last Name</label>
+                    <input type="text" class="form-control" id="edit-last-name" placeholder="Last Name">
+                </div>
+                <div class="mb-3">
+                    <label for="edit-role" class="form-label">Role</label>
+                    <select class="form-control" id="edit-role">
+                        <% for(let role of roles) { %>
+                            <option value="<%= role.name %>"><%= role.name %></option>
+                        <% } %>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <div class="text-center text-danger" id="edit-error-message">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" onclick="saveChanges()" class="btn btn-primary">Save changes</button>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="/js/axios.min.js"></script>
+<script src="/bootstrap/js/bootstrap.min.js"></script>
+<script src="/js/users.js"></script>
+</body>
+</html>

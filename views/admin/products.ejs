@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link href="/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <title><%= title %></title>
+    <link rel='stylesheet' href='/stylesheets/style.css'/>
+</head>
+<body>
+<div>
+    <%- include('../partials/navbar.ejs') %>
+    <main class="d-flex flex-column px-5 gap-4 py-5">
+        <input type="hidden" id="brands" value="<%= JSON.stringify(brands) %>">
+        <input type="hidden" id="categories" value="<%= JSON.stringify(categories) %>">
+        <div class="d-flex gap-1 justify-content-start align-items-center">
+            <h4 class="fs-2">Products</h4>
+            <span class="text-muted" style="font-size: 12px">Manage Products</span>
+        </div>
+        <div class="d-flex justify-content-between">
+            <form class="d-flex row" style="width: 100%" action="">
+                <div class="col">
+                    <label for="name">Name</label>
+                    <input type="text" class="form-control" id="name" name="name" placeholder="Name"
+                           value="<%= req.query.name %>">
+                </div>
+                <div class="col">
+                    <label for="categories">Category</label>
+                    <select class="form-control" id="categories" name="category">
+                        <option value="">None</option>
+                        <% for(let category of categories) { %>
+                            <option value="<%= category.name %>"
+                            <% if(req.query.category === category.name) { %>
+                                    selected
+                                    <% } %>
+                            ><%= category.name %></option>
+                        <% } %>
+                    </select>
+                </div>
+                <div class="col">
+                    <label for="brands">Brands</label>
+                    <select class="form-control" id="brands" name="brand">
+                        <option value="">None</option>
+                        <% for(let brand of brands) { %>
+                            <option value="<%= brand.name %>"
+                            <% if(req.query.brand === brand.name) { %>
+                                    selected
+                                    <% } %>
+                            ><%= brand.name %></option>
+                        <% } %>
+                    </select>
+                </div>
+                <div class="col d-flex flex-column justify-content-end">
+                    <div>
+                        <button type="submit" class="btn btn-primary">Search</button>
+                    </div>
+                </div>
+            </form>
+            <form class="d-flex flex-column justify-content-end" style="width: 200px">
+                <input hidden name="name">
+                <input hidden name="category">
+                <input hidden name="brand">
+                <div class="d-flex justify-content-end px-5">
+                    <button type="submit" class="btn btn-warning text-white">Clear</button>
+                </div>
+            </form>
+            <div class="d-flex flex-column justify-content-end" style="width: 200px">
+                <div class="d-flex justify-content-end">
+                    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addModal">Add
+                        New
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <table class="table table-striped">
+                <thead>
+                <tr>
+                    <th scope="col" class="text-md">ID</th>
+                    <th scope="col" class="text-md">Name</th>
+                    <th scope="col" class="text-md">Description</th>
+                    <th scope="col" class="text-md">Quantity</th>
+                    <th scope="col" class="text-md">Price</th>
+                    <th scope="col" class="text-md">Brand</th>
+                    <th scope="col" class="text-md">Category</th>
+                    <th scope="col" class="text-md">Image</th>
+                    <th scope="col" class="text-md">Is Deleted</th>
+                    <th scope="col" class="text-md">Date Added</th>
+                    <th scope="col" class="text-md">Action</th>
+                </tr>
+                </thead>
+                <tbody>
+                <% for(let item of products) { %>
+                    <tr>
+                        <th scope="row" class="text-md"><%= item.id %></th>
+                        <td class="text-truncate text-md" style="max-width: 300px"><%= item.name %></td>
+                        <td class="text-truncate text-md" style="max-width: 300px"><%= item.description %></td>
+                        <td class="text-md"><%= item.quantity %></td>
+                        <td class="text-md"><%= item.price %></td>
+                        <td class="text-md"><%= item.brand %></td>
+                        <td class="text-md"><%= item.category %></td>
+                        <td class="text-md"><img src="<%= item.imageUrl %>" alt="'image" width="40"></td>
+                        <td class="text-md">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" role="switch"
+                                       id="flexSwitchCheckDefault"
+                                       disabled
+                                <% if(item.deletedAt) { %>
+                                       checked
+                                        <% } %>
+                                >
+                            </div>
+                        </td>
+                        <td class="text-md"><%= item.dateAdded %></td>
+                        <td class="text-md">
+                            <button class="btn btn-sm btn-danger"
+                            <% if(item.deletedAt) { %> disabled
+                                    <% } %>
+                                    onclick="remove(<%= item.id %>)">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                     class="bi bi-trash3" viewBox="0 0 16 16">
+                                    <path d="M6.5 1h3a.5.5 0 0 1 .5.5v1H6v-1a.5.5 0 0 1 .5-.5M11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3A1.5 1.5 0 0 0 5 1.5v1H1.5a.5.5 0 0 0 0 1h.538l.853 10.66A2 2 0 0 0 4.885 16h6.23a2 2 0 0 0 1.994-1.84l.853-10.66h.538a.5.5 0 0 0 0-1zm1.958 1-.846 10.58a1 1 0 0 1-.997.92h-6.23a1 1 0 0 1-.997-.92L3.042 3.5zm-7.487 1a.5.5 0 0 1 .528.47l.5 8.5a.5.5 0 0 1-.998.06L5 5.03a.5.5 0 0 1 .47-.53Zm5.058 0a.5.5 0 0 1 .47.53l-.5 8.5a.5.5 0 1 1-.998-.06l.5-8.5a.5.5 0 0 1 .528-.47M8 4.5a.5.5 0 0 1 .5.5v8.5a.5.5 0 0 1-1 0V5a.5.5 0 0 1 .5-.5"/>
+                                </svg>
+                            </button>
+                            <button class="btn btn-sm btn-warning text-white"
+                                    onclick="edit('<%= JSON.stringify(item) %>')">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                     class="bi bi-pencil-square" viewBox="0 0 16 16">
+                                    <path d="M15.502 1.94a.5.5 0 0 1 0 .706L14.459 3.69l-2-2L13.502.646a.5.5 0 0 1 .707 0l1.293 1.293zm-1.75 2.456-2-2L4.939 9.21a.5.5 0 0 0-.121.196l-.805 2.414a.25.25 0 0 0 .316.316l2.414-.805a.5.5 0 0 0 .196-.12l6.813-6.814z"/>
+                                    <path fill-rule="evenodd"
+                                          d="M1 13.5A1.5 1.5 0 0 0 2.5 15h11a1.5 1.5 0 0 0 1.5-1.5v-6a.5.5 0 0 0-1 0v6a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5v-11a.5.5 0 0 1 .5-.5H9a.5.5 0 0 0 0-1H2.5A1.5 1.5 0 0 0 1 2.5z"/>
+                                </svg>
+                            </button>
+                        </td>
+                    </tr>
+                <% } %>
+                </tbody>
+            </table>
+        </div>
+    </main>
+</div>
+<div class="modal fade" id="addModal" tabindex="-1" aria-labelledby="addModal" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="addModal">Add new product</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3">
+                    <label for="add-name" class="form-label">Name</label>
+                    <input type="text" class="form-control" id="add-name" placeholder="Name">
+                </div>
+                <div class="mb-3">
+                    <label for="add-brand" class="form-label">Brand</label>
+                    <select class="form-control" id="add-brand">
+                        <option value="">None</option>
+                        <% for(let brand of brands) { %>
+                            <option value="<%= brand.name %>"><%= brand.name %></option>
+                        <% } %>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label for="add-category" class="form-label">Category</label>
+                    <select class="form-control" id="add-category">
+                        <option value="">None</option>
+                        <% for(let category of categories) { %>
+                            <option value="<%= category.name %>"><%= category.name %></option>
+                        <% } %>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label for="add-description" class="form-label">Description</label>
+                    <input type="text" class="form-control" id="add-description" placeholder="Description">
+                </div>
+                <div class="mb-3">
+                    <label for="add-quantity" class="form-label">Quantity</label>
+                    <input type="text" class="form-control" id="add-quantity" placeholder="Quantity">
+                </div>
+                <div class="mb-3">
+                    <label for="add-price" class="form-label">Price</label>
+                    <input type="text" class="form-control" id="add-price" placeholder="Price">
+                </div>
+                <div class="mb-3">
+                    <label for="add-image" class="form-label">Image</label>
+                    <input type="text" class="form-control" id="add-image" placeholder="Image">
+                </div>
+                <div class="mb-3">
+                    <div class="text-center text-danger" id="add-error-message">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" onclick="addNew()" class="btn btn-primary">Add New</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="editModal" tabindex="-1" aria-labelledby="editModal" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="editModal">Edit Product</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3">
+                    <label for="edit-id" class="form-label">Id</label>
+                    <input type="text" class="form-control" id="edit-id" placeholder="id" disabled>
+                </div>
+                <div class="mb-3">
+                    <label for="edit-name" class="form-label">Name</label>
+                    <input type="text" class="form-control" id="edit-name" placeholder="Name">
+                </div>
+                <div class="mb-3">
+                    <label for="edit-brand" class="form-label">Brand</label>
+                    <select class="form-control" id="edit-brand">
+                        <option value="">None</option>
+                        <% for(let brand of brands) { %>
+                            <option value="<%= brand.name %>"><%= brand.name %></option>
+                        <% } %>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label for="edit-category" class="form-label">Category</label>
+                    <select class="form-control" id="edit-category">
+                        <option value="">None</option>
+                        <% for(let category of categories) { %>
+                            <option value="<%= category.name %>"><%= category.name %></option>
+                        <% } %>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label for="edit-description" class="form-label">Description</label>
+                    <input type="text" class="form-control" id="edit-description" placeholder="Description">
+                </div>
+                <div class="mb-3">
+                    <label for="edit-quantity" class="form-label">Quantity</label>
+                    <input type="text" class="form-control" id="edit-quantity" placeholder="Quantity">
+                </div>
+                <div class="mb-3">
+                    <label for="edit-price" class="form-label">Price</label>
+                    <input type="text" class="form-control" id="edit-price" placeholder="Price">
+                </div>
+                <div class="mb-3">
+                    <label for="edit-image" class="form-label">Image</label>
+                    <input type="text" class="form-control" id="edit-image" placeholder="Image">
+                </div>
+                <div class="mb-3">
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" role="switch"
+                               id="edit-deleted"
+                        >
+                        <label for="edit-deleted" class="form-label">Is Deleted</label>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <div class="text-center text-danger" id="edit-error-message">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" onclick="saveChanges()" class="btn btn-primary">Save changes</button>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="/js/axios.min.js"></script>
+<script src="/bootstrap/js/bootstrap.min.js"></script>
+<script src="/js/products.js"></script>
+</body>
+</html>
