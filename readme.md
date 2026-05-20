@@ -45,8 +45,9 @@ If you are unsure of any instructions for the course assignment, contact out to 
 
 
 # Front-End Login 
+
 - Create a initial Admin user in the Users table:
-- Username: Admin
+- Username: Admin or user
 - Password: P@ssword2023
 - Email: admin@noroff.no
 - First Name: Admin
